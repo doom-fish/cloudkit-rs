@@ -4,7 +4,7 @@ Safe Rust bindings for Apple's [CloudKit](https://developer.apple.com/documentat
 
 > **Status:** records, queries, zones, subscriptions, sharing and change fetching reach `CloudKit` through a Swift bridge, with an optional `async` feature. `CKSyncEngine`, the notification models and the operation-configuration types are Rust-only models; [COVERAGE.md](COVERAGE.md) and [COVERAGE_AUDIT.md](COVERAGE_AUDIT.md) list what is bridged and what is modeled.
 
-Requires macOS 13 or later and Rust 1.82 or later.
+Requires macOS 13 or later and Rust 1.83 or later.
 
 ## Requirements
 
