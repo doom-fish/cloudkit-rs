@@ -3,11 +3,17 @@ import CloudKitObjCBridge
 import CoreLocation
 import Foundation
 
-let ckISO8601Formatter: ISO8601DateFormatter = {
+func ckFormatISO8601Date(_ date: Date) -> String {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
-}()
+    return formatter.string(from: date)
+}
+
+func ckParseISO8601Date(_ value: String) -> Date? {
+    let formatter = ISO8601DateFormatter()
+    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    return formatter.date(from: value)
+}
 
 enum CKRecordValueKind: String, Codable {
     case string
@@ -188,12 +194,12 @@ func ckEncodeLocation(_ location: CLLocation) -> CKLocationPayload {
         verticalAccuracy: location.verticalAccuracy,
         course: location.course,
         speed: location.speed,
-        timestamp: ckISO8601Formatter.string(from: location.timestamp)
+        timestamp: ckFormatISO8601Date(location.timestamp)
     )
 }
 
 func ckDecodeDate(_ value: String) throws -> Date {
-    guard let date = ckISO8601Formatter.date(from: value) else {
+    guard let date = ckParseISO8601Date(value) else {
         throw ckInvalidArgument("Invalid ISO-8601 date: \(value)")
     }
     return date
@@ -247,7 +253,7 @@ func ckEncodeRecordValue(_ value: Any, key: String) throws -> CKRecordValuePaylo
     }
     if let date = value as? Date {
         var payload = CKRecordValuePayload(kind: .date)
-        payload.dateValue = ckISO8601Formatter.string(from: date)
+        payload.dateValue = ckFormatISO8601Date(date)
         return payload
     }
     if let asset = value as? CKAsset {
@@ -404,9 +410,9 @@ func ckEncodeRecord(_ record: CKRecord) throws -> CKRecordPayload {
         encodedSystemFields: try ckArchiveSystemFields(record),
         recordChangeTag: record.recordChangeTag,
         creatorUserRecordID: record.creatorUserRecordID.map(ckEncodeRecordID),
-        creationDate: record.creationDate.map(ckISO8601Formatter.string),
+        creationDate: record.creationDate.map(ckFormatISO8601Date),
         lastModifiedUserRecordID: record.lastModifiedUserRecordID.map(ckEncodeRecordID),
-        modificationDate: record.modificationDate.map(ckISO8601Formatter.string),
+        modificationDate: record.modificationDate.map(ckFormatISO8601Date),
         parent: record.parent.map(ckEncodeReference),
         share: record.share.map(ckEncodeReference),
         changedKeys: record.changedKeys(),

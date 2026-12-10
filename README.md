@@ -26,7 +26,7 @@ after you set it.
 
 ```toml
 [dependencies]
-cloudkit = "0.4"
+cloudkit = "0.5"
 ```
 
 ## Quick start

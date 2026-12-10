@@ -86,7 +86,7 @@ func ckEncodeShareParticipant(_ participant: CKShare.Participant) -> CKSharePart
     let dateAddedToShare: String?
     if #available(macOS 26.0, *) {
         isApprovedRequester = participant.isApprovedRequester
-        dateAddedToShare = participant.dateAddedToShare.map { ckISO8601Formatter.string(from: $0) }
+        dateAddedToShare = participant.dateAddedToShare.map(ckFormatISO8601Date)
     } else {
         isApprovedRequester = nil
         dateAddedToShare = nil
